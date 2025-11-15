@@ -1,0 +1,17 @@
+# Core dependencies for GPU-accelerated Erdős–Szemerédi calculations
+numpy>=1.24.0
+tqdm>=4.65.0
+
+# GPU acceleration (choose based on your CUDA version)
+# For CUDA 12.x (RTX 4090 typically uses CUDA 12):
+# cupy-cuda12x>=12.0.0
+
+# For CUDA 11.x:
+# cupy-cuda11x>=12.0.0
+
+# Install CuPy with:
+# pip install cupy-cuda12x
+# (Check your CUDA version with: nvcc --version or nvidia-smi)
+
+# Legacy CPU version dependencies (already in legacy_empirical/)
+numba>=0.57.0
