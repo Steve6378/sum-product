@@ -51,7 +51,7 @@ pip install cupy-cuda11x
 ### 3. Verify GPU Setup
 
 ```bash
-python -c "import cupy as cp; print(f'GPU: {cp.cuda.Device().name}'); print(f'Memory: {cp.cuda.Device().mem_info[1]/1e9:.1f} GB')"
+python -c "import cupy as cp; dev = cp.cuda.Device(); props = cp.cuda.runtime.getDeviceProperties(dev.id); print(f'GPU: {props[\"name\"].decode()}'); print(f'Memory: {dev.mem_info[1]/1e9:.1f} GB')"
 ```
 
 ## Usage

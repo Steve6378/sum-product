@@ -182,9 +182,13 @@ def run_experiment_gpu(wildity_values, N_values, chunk_size=5000):
         chunk_size: Chunk size for pairwise operations (tune based on GPU memory)
     """
     print("=" * 60)
-    print(f"GPU: {cp.cuda.Device().name}")
-    print(f"CUDA Compute Capability: {cp.cuda.Device().compute_capability}")
-    print(f"Total GPU Memory: {cp.cuda.Device().mem_info[1] / 1e9:.2f} GB")
+    device = cp.cuda.Device()
+    device_props = cp.cuda.runtime.getDeviceProperties(device.id)
+    mem_info = device.mem_info
+    print(f"GPU Device: {device_props['name'].decode('utf-8')}")
+    print(f"CUDA Compute Capability: {device.compute_capability}")
+    print(f"Total GPU Memory: {mem_info[1] / 1e9:.2f} GB")
+    print(f"Available GPU Memory: {mem_info[0] / 1e9:.2f} GB")
     print("=" * 60)
 
     results = []
@@ -344,7 +348,9 @@ def main():
         print("1. Make sure CUDA toolkit is installed")
         print("2. Install CuPy: pip install cupy-cuda12x (or appropriate CUDA version)")
         print("3. Reduce chunk_size if running out of GPU memory")
-        print("4. Check GPU availability with: python -c 'import cupy; print(cupy.cuda.Device())'")
+        print("4. Check GPU availability with:")
+        print("   python -c \"import cupy as cp; dev = cp.cuda.Device(); props = cp.cuda.runtime.getDeviceProperties(dev.id); print(props['name'].decode())\"")
+        print("5. Verify CUDA version: nvidia-smi")
 
 if __name__ == "__main__":
     main()
